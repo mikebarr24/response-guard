@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ResponseGuard.Api/ResponseGuard.Api.csproj" />
+    <Project Path="src/ResponseGuard.Application/ResponseGuard.Application.csproj" />
+    <Project Path="src/ResponseGuard.Domain/ResponseGuard.Domain.csproj" />
+  </Folder>
+  <Project Path="ResponseGuard.Tests/ResponseGuard.Tests.csproj" />
+</Solution>
