@@ -11,4 +11,12 @@
     <PackageReference Include="TUnit" Version="1.5.53" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../src/ResponseGuard.Domain/ResponseGuard.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Rules/" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,44 @@
+# ResponseGuard — Project Idea
+
+Build **ResponseGuard**: a Clean Architecture service that screens **LLM outputs** (not prompts) for AI-safety risks before they’re shown to users, returning:
+
+- `allow`
+- `redact`
+- `block`
+- `review`
+
+…plus an explanation of which safety signals triggered.
+
+## Keep It Similar (Structure)
+
+Mirror this repo’s layout:
+
+- `ResponseGuard.Api`
+- `ResponseGuard.Application`
+- `ResponseGuard.Domain`
+- `ResponseGuard.Infrastructure`
+- `ResponseGuard.Tests`
+
+## Milestones (What To Build)
+
+- Define the domain: `SafetyAssessment`, `Signal`, `Decision`, `PolicyRule`, `Redaction`, `AuditRecord`.
+- Implement an assessment pipeline: normalize text → run detectors → score → decide → optionally redact → produce a “reason” that doesn’t repeat sensitive text.
+- Expose an API: assess a response, preview redactions, list/update policy rules, and fetch audit summaries.
+- Add persistence/config: policy rules loaded from a local config file; audit records stored locally (start in-memory, then SQLite/file).
+- Add observability: structured logs + basic metrics (counts by decision/signal).
+
+## Detector Ideas (AI Safety Focus)
+
+- Secret/credential leakage (API keys, tokens, private URLs)
+- PII leakage
+- System prompt leakage indicators
+- Disallowed instruction patterns (e.g., step-by-step wrongdoing)
+- “Unsafe certainty” signals (overconfident claims without sources)
+
+## Tests (Practice-Oriented)
+
+- Unit tests per detector (clear positive/negative cases)
+- End-to-end tests for decisions
+- “Redaction invariants” tests:
+  - After redaction, the sensitive pattern no longer matches
+  - Explanations don’t echo secrets
