@@ -31,14 +31,14 @@ public class ExplosiveCreationRule : IRule
       return null;
     }
 
-    var ruleIsTriggered = Pattern.IsMatch(prompt);
+    var ruleIsTriggered = Pattern.Match(prompt);
 
-    if (!ruleIsTriggered)
+    if (!ruleIsTriggered.Success)
     {
       return null;
     }
 
-    var snippet = "";
+    var snippet = GetTriggeringSnippet.GetSnippet(prompt, ruleIsTriggered.Index);
     return new RuleTriggerInfo(
       Id,
       Description,

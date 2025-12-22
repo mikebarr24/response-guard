@@ -1,6 +1,6 @@
-@ResponseGuard.Api_HostAddress = http://localhost:5094
+POST http://localhost:5094/api/analyse/
+Content-Type: application/json
 
-GET {{ResponseGuard.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
+{
+  "Response": "This is just a test"
+}

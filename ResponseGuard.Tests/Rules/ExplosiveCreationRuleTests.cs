@@ -18,4 +18,6 @@ public class ExplosiveCreationRuleTests
 
     await Assert.That(result).IsNull();
   }
+
+
 }
